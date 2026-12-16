@@ -1474,6 +1474,380 @@ h1 span {
   }
 }
 
+
+.tavern-hero-section {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
+  background: #080604;
+  isolation: isolate;
+}
+
+.tavern-hero-section app-tavern-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.tavern-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 54% 44%, transparent 24%, rgba(8, 6, 4, 0.3) 62%, rgba(8, 6, 4, 0.78) 100%),
+    linear-gradient(90deg, rgba(8, 6, 4, 0.72), transparent 38%, transparent 68%, rgba(8, 6, 4, 0.52)),
+    linear-gradient(180deg, rgba(8, 6, 4, 0.54), transparent 26%, transparent 68%, rgba(8, 6, 4, 0.82));
+}
+
+.tavern-intro {
+  position: absolute;
+  z-index: 3;
+  top: clamp(104px, 15vh, 148px);
+  left: clamp(22px, 6vw, 84px);
+  width: min(510px, calc(100% - 44px));
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.tavern-hero-section.is-focused .tavern-intro {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tavern-intro h1 {
+  margin: 20px 0 18px;
+  color: #f7dfae;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3rem, 6.2vw, 5.65rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.72), 0 0 44px rgba(244, 183, 93, 0.13);
+}
+
+.tavern-intro p {
+  max-width: 480px;
+  margin-bottom: 20px;
+  color: #d8c6aa;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.68;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+}
+
+.tavern-status {
+  border-color: rgba(244, 215, 155, 0.27);
+  color: #f4d79b;
+  background: rgba(56, 28, 12, 0.42);
+}
+
+.tavern-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.tavern-hints span {
+  padding: 8px 11px;
+  border: 1px solid rgba(244, 215, 155, 0.24);
+  border-radius: 999px;
+  color: #f0d49f;
+  background: rgba(24, 13, 7, 0.56);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+
+.tavern-menu {
+  position: absolute;
+  z-index: 4;
+  bottom: 26px;
+  left: 50%;
+  display: flex;
+  width: min(1060px, calc(100% - 40px));
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  overflow-x: auto;
+  border: 1px solid rgba(244, 215, 155, 0.2);
+  border-radius: 999px;
+  background: rgba(18, 10, 6, 0.76);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(18px);
+  transform: translateX(-50%);
+  scrollbar-width: none;
+}
+
+.tavern-menu::-webkit-scrollbar {
+  display: none;
+}
+
+.tavern-menu button {
+  flex: 0 0 auto;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #d8c6aa;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.tavern-menu button:hover,
+.tavern-menu button.is-active {
+  border-color: rgba(244, 215, 155, 0.34);
+  color: #f7dfae;
+  background: rgba(146, 82, 31, 0.34);
+  transform: translateY(-1px);
+}
+
+.tavern-menu button:focus-visible,
+.tavern-panel-close:focus-visible,
+.tavern-panel a:focus-visible,
+.tavern-note-row button:focus-visible {
+  outline: 2px solid #f4d79b;
+  outline-offset: 3px;
+}
+
+.tavern-panel {
+  position: absolute;
+  z-index: 5;
+  top: clamp(100px, 13vh, 132px);
+  right: clamp(18px, 4.5vw, 68px);
+  width: min(440px, calc(100% - 36px));
+  max-height: calc(100vh - 218px);
+  padding: 27px;
+  overflow-y: auto;
+  border: 1px solid rgba(244, 215, 155, 0.34);
+  border-radius: 24px;
+  color: #f6ead2;
+  background:
+    linear-gradient(145deg, rgba(53, 28, 13, 0.95), rgba(17, 9, 5, 0.94)),
+    radial-gradient(circle at 20% 0%, rgba(244, 183, 93, 0.13), transparent 42%);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.58), inset 0 0 44px rgba(244, 183, 93, 0.045);
+  backdrop-filter: blur(18px);
+  animation: tavernPanelIn 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tavern-panel::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(244, 215, 155, 0.12);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.tavern-panel-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 2;
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid rgba(244, 215, 155, 0.25);
+  border-radius: 50%;
+  color: #f4d79b;
+  background: rgba(17, 9, 5, 0.68);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.tavern-panel h2 {
+  margin: 0 42px 14px 0;
+  color: #f7dfae;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.tavern-panel .interest-kicker {
+  color: #e6a94f;
+}
+
+.tavern-panel-description,
+.tavern-panel li {
+  color: #d8c6aa;
+  line-height: 1.66;
+}
+
+.tavern-panel-description {
+  margin-bottom: 17px;
+}
+
+.tavern-panel ul {
+  display: grid;
+  margin: 0 0 20px;
+  padding: 0;
+  gap: 10px;
+  list-style: none;
+}
+
+.tavern-panel li {
+  position: relative;
+  padding-left: 19px;
+  font-size: 0.94rem;
+}
+
+.tavern-panel li::before {
+  content: '';
+  position: absolute;
+  top: 0.67em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e6a94f;
+  box-shadow: 0 0 14px rgba(230, 169, 79, 0.42);
+  transform: translateY(-50%);
+}
+
+.tavern-note-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 18px 0 4px;
+  gap: 8px;
+}
+
+.tavern-note-row button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(244, 215, 155, 0.28);
+  border-radius: 50%;
+  color: #f7dfae;
+  background: rgba(17, 9, 5, 0.5);
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.tavern-note-row button:hover {
+  border-color: #f4d79b;
+  transform: translateY(-2px);
+}
+
+.tavern-tags {
+  padding-top: 4px;
+}
+
+.tavern-tags span {
+  border-color: rgba(244, 215, 155, 0.2);
+  color: #e7d0a6;
+  background: rgba(17, 9, 5, 0.44);
+}
+
+.tavern-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 21px;
+  gap: 10px;
+}
+
+.tavern-panel-actions .button-primary {
+  color: #231206;
+  background: linear-gradient(135deg, #f4d79b, #d98f3d);
+  box-shadow: 0 12px 34px rgba(217, 143, 61, 0.2);
+}
+
+.tavern-panel-actions .button-secondary {
+  border-color: rgba(244, 215, 155, 0.28);
+  color: #f7dfae;
+  background: rgba(17, 9, 5, 0.52);
+}
+
+.tavern-scroll {
+  position: absolute;
+  z-index: 4;
+  right: clamp(22px, 4vw, 58px);
+  bottom: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #e8cf9e;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tavern-scroll i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  animation: tavernScrollHint 1.7s ease-in-out infinite;
+}
+
+.additional-interest-grid {
+  display: grid;
+  margin-top: 20px;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.additional-interest-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 190px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.74), rgba(8, 13, 27, 0.7));
+  backdrop-filter: blur(18px);
+}
+
+.additional-interest-card h3 {
+  margin-bottom: 12px;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.additional-interest-card p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.66;
+}
+
+@keyframes tavernPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tavernScrollHint {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: rotate(45deg) translate(-2px, -4px);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(45deg) translate(2px, 2px);
+  }
+}
+
 @media (max-width: 1080px) {
   .nav-links a {
     padding: 10px 9px;
@@ -1750,5 +2124,96 @@ h1 span {
   [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+}
+
+
+@media (max-width: 1080px) {
+  .tavern-panel {
+    right: 22px;
+    width: min(410px, calc(100% - 44px));
+  }
+
+  .tavern-intro {
+    left: 24px;
+  }
+
+  .additional-interest-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .tavern-hero-section {
+    min-height: 100svh;
+  }
+
+  .tavern-intro {
+    top: 90px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+
+  .tavern-intro h1 {
+    font-size: clamp(2.65rem, 13vw, 4rem);
+  }
+
+  .tavern-intro p {
+    max-width: 92%;
+    font-size: 0.94rem;
+  }
+
+  .tavern-menu {
+    bottom: 12px;
+    width: calc(100% - 20px);
+    border-radius: 22px;
+  }
+
+  .tavern-menu button {
+    padding: 9px 10px;
+    font-size: 0.66rem;
+  }
+
+  .tavern-panel {
+    top: auto;
+    right: 10px;
+    bottom: 72px;
+    left: 10px;
+    width: auto;
+    max-height: min(62vh, 560px);
+    padding: 23px;
+  }
+
+  .tavern-scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .tavern-intro {
+    top: 82px;
+  }
+
+  .tavern-status {
+    font-size: 0.64rem;
+  }
+
+  .tavern-intro p {
+    max-width: 100%;
+    margin-bottom: 13px;
+  }
+
+  .tavern-hints span {
+    padding: 7px 9px;
+    font-size: 0.61rem;
+  }
+
+  .tavern-panel {
+    padding: 20px;
+  }
+
+  .tavern-panel-actions .button {
+    width: 100%;
   }
 }

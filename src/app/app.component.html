@@ -24,55 +24,78 @@
   </header>
 
   <main>
-    <section id="home" data-section class="hero-section">
-      <div class="hero-copy" data-reveal>
-        <div class="status-pill">
+    <section id="home" data-section class="tavern-hero-section" [class.is-focused]="activeTavernPanel">
+      <app-tavern-scene (hotspotSelected)="openTavernPanel($event)"></app-tavern-scene>
+      <div class="tavern-vignette" aria-hidden="true"></div>
+
+      <div class="tavern-intro" data-reveal>
+        <div class="status-pill tavern-status">
           <span class="pulse-dot"></span>
-          Founder · AI Systems Engineer · Manouba, Tunisia
+          Interactive portfolio · AI Systems Engineer
         </div>
-
-        <h1>
-          Building <span>AI agent systems</span> that move products from conversation to action.
-        </h1>
-
-        <p class="hero-lede">
-          I’m Mohamed Ben Othman, founder of Arisaka and a full-stack engineer specializing in
-          autonomous agents, RAG-powered workflows, conversational AI, and production-grade software systems.
+        <h1>The Autonomous Tankard</h1>
+        <p>
+          Welcome, traveler. You are the client in Mohamed Ben Othman’s medieval tavern:
+          inspect the artifacts, follow the glowing markers, and discover AI systems, craft,
+          music, football, and board-game side quests.
         </p>
-
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore my work</a>
-          <a class="button button-secondary" href="mailto:mohamedbenothman2@gmail.com">Start a conversation</a>
-        </div>
-
-        <div class="hero-stats" aria-label="Portfolio statistics">
-          <div *ngFor="let stat of stats" class="stat-card">
-            <strong>{{ stat.value }}</strong>
-            <span>{{ stat.label }}</span>
-          </div>
+        <div class="tavern-hints" aria-label="Tavern interaction instructions">
+          <span>Click glowing artifacts</span>
+          <span>or choose a destination below</span>
         </div>
       </div>
 
-      <div class="hero-visual" data-reveal aria-label="Abstract AI agent system illustration">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="portrait-frame">
-          <img src="assets/images/portrait.jpg" alt="Portrait of Mohamed Ben Othman">
-        </div>
-        <div class="agent-node node-one"><span>RAG</span></div>
-        <div class="agent-node node-two"><span>Agents</span></div>
-        <div class="agent-node node-three"><span>APIs</span></div>
-        <div class="agent-node node-four"><span>Cloud</span></div>
+      <nav class="tavern-menu" aria-label="Tavern destinations">
+        <button
+          *ngFor="let stop of tavernStops"
+          type="button"
+          [class.is-active]="activeTavernPanel?.id === stop.id"
+          [attr.aria-pressed]="activeTavernPanel?.id === stop.id"
+          (click)="openTavernPanel(stop.id)">
+          {{ stop.label }}
+        </button>
+      </nav>
 
-        <div class="console-card">
-          <div class="console-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <code>$ orchestrate --goal "ship useful AI"</code>
-          <code class="console-success">✓ context retrieved</code>
-          <code class="console-success">✓ actions executed</code>
+      <aside *ngIf="activeTavernPanel as panel" class="tavern-panel" role="dialog" aria-modal="false" [attr.aria-label]="panel.title">
+        <button type="button" class="tavern-panel-close" (click)="closeTavernPanel()" aria-label="Close tavern panel">×</button>
+        <p class="interest-kicker">{{ panel.kicker }}</p>
+        <h2>{{ panel.title }}</h2>
+        <p class="tavern-panel-description">{{ panel.description }}</p>
+        <ul>
+          <li *ngFor="let point of panel.points">{{ point }}</li>
+        </ul>
+
+        <div *ngIf="panel.id === 'guitar'" class="tavern-note-row" aria-label="Play guitar notes">
+          <button
+            *ngFor="let note of guitarNotes"
+            type="button"
+            (click)="playNote(note.file)"
+            [attr.aria-label]="'Play guitar note ' + note.label">
+            {{ note.label }}
+          </button>
         </div>
-      </div>
+
+        <div class="tag-row tavern-tags">
+          <span *ngFor="let tag of panel.tags">{{ tag }}</span>
+        </div>
+
+        <div class="tavern-panel-actions">
+          <a
+            class="button button-primary"
+            [href]="panel.ctaHref"
+            [attr.target]="panel.id === 'contact' ? '_blank' : null"
+            [attr.rel]="panel.id === 'contact' ? 'noopener' : null"
+            (click)="closeTavernPanel()">
+            {{ panel.ctaLabel }}
+          </a>
+          <a *ngIf="panel.id === 'contact'" class="button button-secondary" href="mailto:mohamedbenothman2@gmail.com">Email Mohamed</a>
+        </div>
+      </aside>
+
+      <a class="tavern-scroll" href="#experience" aria-label="Scroll to the full portfolio ledger">
+        <span>Open the full ledger</span>
+        <i aria-hidden="true"></i>
+      </a>
     </section>
 
     <section class="profile-section content-section">
@@ -235,6 +258,23 @@
             <span>matchday.exe</span>
             <code>if (hope &lt;= 0) &#123; hope.reset(); &#125;</code>
           </div>
+        </article>
+      </div>
+      <div class="additional-interest-grid">
+        <article class="additional-interest-card" data-reveal>
+          <p class="interest-kicker">Handcrafted</p>
+          <h3>Leather creations</h3>
+          <p>Cutting, stitching, burnishing, and appreciating the discipline of durable physical craft.</p>
+        </article>
+        <article class="additional-interest-card" data-reveal>
+          <p class="interest-kicker">Table tactics</p>
+          <h3>Board games</h3>
+          <p>Rules, probability, negotiation, and systems thinking around a table full of unpredictable people.</p>
+        </article>
+        <article class="additional-interest-card" data-reveal>
+          <p class="interest-kicker">Atmosphere</p>
+          <h3>Medieval settings</h3>
+          <p>Castles, taverns, quests, warm hearths, worn wood, and the feeling that every object carries a story.</p>
         </article>
       </div>
     </section>
