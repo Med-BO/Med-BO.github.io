@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit } from '@angular/core';
 
 interface ExperienceItem {
   company: string;
@@ -7,6 +7,7 @@ interface ExperienceItem {
   period: string;
   summary: string;
   bullets: string[];
+  logo?: string;
 }
 
 interface ProjectItem {
@@ -34,12 +35,21 @@ interface FormationPlayer {
   y: number;
 }
 
+type ThemeMode = 'light' | 'dark';
+
+const THEME_STORAGE_KEY = 'portfolio-theme';
+
+const THEME_COLORS: Record<ThemeMode, string> = {
+  light: '#f2f6f5',
+  dark: '#10191e'
+};
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent implements AfterViewInit, OnDestroy {
+export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   title = 'Mohamed Ben Othman — AI Agent Systems Engineer';
   activeSection = 'home';
 
@@ -69,7 +79,11 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     },
     {
       title: 'Production-minded AI',
-      text: 'RAG, orchestration, evaluation, automation, and resilient software engineering treated as one coherent discipline.'
+      text: 'RAG, orchestration, evaluation, automation, developer infrastructure, and resilient software engineering treated as one coherent discipline.'
+    },
+    {
+      title: 'Clear collaboration',
+      text: 'Kindness and clear communication are part of the engineering process, not an afterthought.'
     }
   ];
 
@@ -87,41 +101,45 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       ]
     },
     {
-      company: 'AZcare',
-      role: 'Backend & AI Developer',
+      company: 'VaraiLabs (formerly AZcare)',
+      role: 'Software Developer',
+      logo: 'assets/images/companies-logo/azcare.png',
       location: 'Remote, US',
-      period: 'May 2025 — Nov 2026',
+      period: 'May 2025 — Dec 2026',
       summary: 'Built the intelligence and telephony backbone for autonomous calling agents.',
       bullets: [
-        'Developed an agentic voicemail assistant with customizable tones, RAG-powered context, dynamic call handling, and automated post-call actions.',
+        'Developed an agentic voicemail assistant with customizable conversation tones, RAG-powered context, dynamic call handling, and automated post-call actions.',
         'Architected the Telnyx-based telephony layer, including SIP integration, call routing, and media streaming for AI-driven calling agents.',
-        'Designed an AI decision-making and policy engine to orchestrate autonomous actions and responses.'
+        'Designed and developed an AI decision-making and policy engine to orchestrate autonomous actions and responses.'
       ]
     },
     {
-      company: 'UBIAI',
+      company: 'UbiAI',
       role: 'Full Stack Web Developer',
+      logo: 'assets/images/companies-logo/Logo_ubiai.svg',
       location: 'Remote, US',
       period: 'Nov 2023 — Apr 2025',
       summary: 'Shipped AI workflow tooling for complex legal and financial document operations.',
       bullets: [
-        'Built a DAG-based AI application for extracting, annotating, and post-processing information from documents.',
-        'Developed a configurable microservice for fine-tuning LLMs up to 13B parameters for client-specific requirements.',
-        'Created an API suite for integrations with Zapier and Make, plus a vision inference microservice for multi-file batch processing.',
-        'Led a full frontend UX/UI overhaul to improve usability across the application.'
+        'Built a full-stack AI application for designing custom DAG-based workflows that extract, annotate, and post-process information from legal and financial documents.',
+        'Developed a configurable microservice for fine-tuning small LLMs up to 13B parameters, enabling clients to tailor model behavior without training from scratch.',
+        'Built a comprehensive API suite for integrations with third-party automation platforms, including Zapier and Make.',
+        'Developed a vision inference microservice supporting multi-file batch processing for document-based AI workflows.',
+        'Led a full frontend UX/UI overhaul, redesigning the application interface to improve usability.'
       ]
     },
     {
       company: 'Tsunami IT',
-      role: 'Software Developer',
+      role: 'Full Stack Developer',
+      logo: 'assets/images/companies-logo/tsunamiit.png',
       location: 'Remote, Canada',
-      period: 'Aug 2022 — Oct 2023',
-      summary: 'Delivered an Agritech ERP and companion mobile app for cattle operations.',
+      period: 'Feb 2022 — Oct 2023',
+      summary: 'Delivered an Agritech ERP and companion mobile app for cattle operations after joining as a full-stack web developer.',
       bullets: [
-        'Developed a full-scale cattle management ERP covering feeding, breeding, vaccinations, and veterinary interventions.',
-        'Integrated an algorithmic recommendation engine, later enhanced with AI training for farm-specific patterns.',
-        'Independently built and published the Android companion application.',
-        'Managed AWS infrastructure and CI/CD pipelines for reliable automated releases.'
+        'Developed a full-scale Agritech ERP for cattle management, tracking feeding, breeding, vaccinations, and veterinary interventions across herds.',
+        'Integrated an algorithm-based feeding and breeding recommendation engine, later enhanced with AI training to improve accuracy and adapt to farm-specific patterns.',
+        'Independently built and published an Android companion application that extended farm management capabilities to mobile users.',
+        'Managed AWS cloud infrastructure and CI/CD pipelines, automating deployment and testing for reliable, consistent releases.'
       ]
     }
   ];
@@ -166,11 +184,11 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     },
     {
       title: 'Cloud, Data & Quality',
-      skills: ['AWS', 'CI/CD', 'PostgreSQL', 'MongoDB', 'MySQL', 'Jest', 'PHPUnit', 'ESLint', 'SonarQube']
+      skills: ['AWS', 'DevOps', 'CI/CD', 'PostgreSQL', 'MongoDB', 'MySQL', 'Jest', 'PHPUnit', 'ESLint', 'SonarQube']
     },
     {
-      title: 'Design',
-      skills: ['Figma', 'Design systems', 'Responsive UI/UX']
+      title: 'Design & Growth',
+      skills: ['Figma', 'Design systems', 'Responsive UI/UX', 'SEO & AEO']
     }
   ];
 
@@ -197,25 +215,34 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     { label: 'ST', x: 50, y: 15 }
   ];
 
-  private revealObserver?: IntersectionObserver;
+  theme: ThemeMode = 'light';
+
   private sectionObserver?: IntersectionObserver;
 
   constructor(private readonly host: ElementRef<HTMLElement>) { }
 
-  @HostListener('document:mousemove', ['$event'])
-  onMouseMove(event: MouseEvent): void {
-    document.documentElement.style.setProperty('--pointer-x', `${event.clientX}px`);
-    document.documentElement.style.setProperty('--pointer-y', `${event.clientY}px`);
+  get nextThemeLabel(): string {
+    return this.theme === 'dark' ? 'Light' : 'Dark';
+  }
+
+  ngOnInit(): void {
+    this.theme = this.getInitialTheme();
+    this.applyTheme(this.theme);
   }
 
   ngAfterViewInit(): void {
-    this.setupRevealAnimations();
     this.setupSectionSpy();
   }
 
   ngOnDestroy(): void {
-    this.revealObserver?.disconnect();
     this.sectionObserver?.disconnect();
+  }
+
+  toggleTheme(): void {
+    this.theme = this.theme === 'dark' ? 'light' : 'dark';
+    this.applyTheme(this.theme);
+
+    window.localStorage.setItem(THEME_STORAGE_KEY, this.theme);
   }
 
   playNote(file: string): void {
@@ -224,24 +251,21 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     void audio.play().catch(() => undefined);
   }
 
-  private setupRevealAnimations(): void {
-    const elements = this.host.nativeElement.querySelectorAll<HTMLElement>('[data-reveal]');
+  private getInitialTheme(): ThemeMode {
+    try {
+      const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
 
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((element) => element.classList.add('is-visible'));
-      return;
-    }
+      if (storedTheme === 'light' || storedTheme === 'dark') {
+        return storedTheme;
+      }
+    } catch (error) {}
 
-    this.revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          this.revealObserver?.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+    return 'light';
+  }
 
-    elements.forEach((element) => this.revealObserver?.observe(element));
+  private applyTheme(theme: ThemeMode): void {
+    document.documentElement.dataset['theme'] = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
   }
 
   private setupSectionSpy(): void {

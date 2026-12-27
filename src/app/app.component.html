@@ -1,43 +1,50 @@
 <div class="site-shell">
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-nav">
-    <a class="brand" href="#home" aria-label="Go to home">
-      <span class="brand-mark">MBO</span>
-      <span class="brand-text">Mohamed Ben Othman</span>
-    </a>
-
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a
-        *ngFor="let item of navItems"
-        [href]="'#' + item.id"
-        [class.active]="activeSection === item.id">
-        {{ item.label }}
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Go to home">
+        <img class="brand-logo brand-logo-light" src="assets/images/logo/Logo_black.png" alt="" aria-hidden="true">
+        <img class="brand-logo brand-logo-dark" src="assets/images/logo/Logo_white.png" alt="" aria-hidden="true">
+        <span class="brand-text">Mohamed Ben Othman</span>
       </a>
-    </nav>
 
-    <a class="nav-cta" href="assets/Resume_Mohamed_Ben_Othman.pdf" target="_blank" rel="noopener">
-      View CV
-    </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a
+          *ngFor="let item of navItems"
+          [href]="'#' + item.id"
+          [class.active]="activeSection === item.id"
+          [attr.aria-current]="activeSection === item.id ? 'location' : null">
+          {{ item.label }}
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          class="theme-toggle"
+          type="button"
+          (click)="toggleTheme()"
+          [attr.aria-label]="'Switch to ' + nextThemeLabel.toLowerCase() + ' theme'">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+          <span>{{ nextThemeLabel }}</span>
+        </button>
+        <a class="nav-cta" href="assets/Resume_Mohamed_Ben_Othman.pdf" target="_blank" rel="noopener">
+          View CV
+        </a>
+      </div>
+    </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section id="home" data-section class="hero-section">
-      <div class="hero-copy" data-reveal>
-        <div class="status-pill">
-          <span class="pulse-dot"></span>
-          Founder · AI Systems Engineer · Manouba, Tunisia
-        </div>
+      <div class="hero-copy">
+        <p class="hero-role">Founder · AI Systems Engineer · Manouba, Tunisia</p>
 
-        <h1>
-          Building <span>AI agent systems</span> that move products from conversation to action.
-        </h1>
+        <h1>AI systems that move products from conversation to action.</h1>
 
         <p class="hero-lede">
-          I’m Mohamed Ben Othman, founder of Arisaka and a full-stack engineer specializing in
-          autonomous agents, RAG-powered workflows, conversational AI, and production-grade software systems.
+          I’m Mohamed Ben Othman, founder of Arisaka and a full-stack engineer building intelligent,
+          scalable AI agent systems across conversational AI, RAG-powered workflows, cloud infrastructure, and automation.
         </p>
 
         <div class="hero-actions">
@@ -45,46 +52,36 @@
           <a class="button button-secondary" href="mailto:mohamedbenothman2@gmail.com">Start a conversation</a>
         </div>
 
-        <div class="hero-stats" aria-label="Portfolio statistics">
-          <div *ngFor="let stat of stats" class="stat-card">
-            <strong>{{ stat.value }}</strong>
-            <span>{{ stat.label }}</span>
+        <dl class="hero-facts" aria-label="Portfolio facts">
+          <div>
+            <dt>Base</dt>
+            <dd>Manouba, Tunisia</dd>
           </div>
-        </div>
+          <div>
+            <dt>Now</dt>
+            <dd>Founder, Arisaka</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Agents, RAG, product</dd>
+          </div>
+        </dl>
       </div>
 
-      <div class="hero-visual" data-reveal aria-label="Abstract AI agent system illustration">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="portrait-frame">
+      <div class="hero-portrait">
+        <figure>
           <img src="assets/images/portrait.jpg" alt="Portrait of Mohamed Ben Othman">
-        </div>
-        <div class="agent-node node-one"><span>RAG</span></div>
-        <div class="agent-node node-two"><span>Agents</span></div>
-        <div class="agent-node node-three"><span>APIs</span></div>
-        <div class="agent-node node-four"><span>Cloud</span></div>
-
-        <div class="console-card">
-          <div class="console-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <code>$ orchestrate --goal "ship useful AI"</code>
-          <code class="console-success">✓ context retrieved</code>
-          <code class="console-success">✓ actions executed</code>
-        </div>
+        </figure>
       </div>
     </section>
 
-    <section class="profile-section content-section">
-      <div class="section-heading" data-reveal>
-        <span class="section-index">01</span>
-        <p class="eyebrow">Profile</p>
+    <section class="content-section profile-section">
+      <div class="section-heading">
         <h2>Product-minded engineering for autonomous operations.</h2>
       </div>
 
-      <div class="principle-grid">
-        <article *ngFor="let principle of principles" class="principle-card" data-reveal>
-          <div class="card-glow"></div>
+      <div class="principle-list">
+        <article *ngFor="let principle of principles" class="principle-item">
           <h3>{{ principle.title }}</h3>
           <p>{{ principle.text }}</p>
         </article>
@@ -92,22 +89,21 @@
     </section>
 
     <section id="experience" data-section class="content-section experience-section">
-      <div class="section-heading" data-reveal>
-        <span class="section-index">02</span>
-        <p class="eyebrow">Experience</p>
+      <div class="section-heading">
         <h2>A track record across AI products, platforms, and production systems.</h2>
       </div>
 
-      <div class="timeline">
-        <article *ngFor="let job of experience" class="timeline-item" data-reveal>
-          <div class="timeline-marker">
-            <span></span>
-          </div>
-          <div class="timeline-card">
-            <div class="timeline-meta">
-              <span>{{ job.period }}</span>
-              <span>{{ job.location }}</span>
+      <div class="experience-list">
+        <article *ngFor="let job of experience" class="experience-item">
+          <div class="experience-meta">
+            <div class="experience-logo" aria-hidden="true">
+              <img *ngIf="job.logo" [src]="job.logo" alt="">
+              <span *ngIf="!job.logo">{{ job.company }}</span>
             </div>
+            <strong>{{ job.period }}</strong>
+            <span>{{ job.location }}</span>
+          </div>
+          <div class="experience-content">
             <h3>{{ job.role }}</h3>
             <h4>{{ job.company }}</h4>
             <p class="job-summary">{{ job.summary }}</p>
@@ -120,16 +116,14 @@
     </section>
 
     <section id="projects" data-section class="content-section projects-section">
-      <div class="section-heading" data-reveal>
-        <span class="section-index">03</span>
-        <p class="eyebrow">Selected work</p>
+      <div class="section-heading">
         <h2>Systems designed to investigate, decide, and execute.</h2>
       </div>
 
-      <div class="project-grid">
-        <article *ngFor="let project of projects" class="project-card" data-reveal>
-          <div class="project-visual" [ngClass]="project.theme">
-            <div *ngIf="project.theme === 'pipeline'" class="pipeline-flow" aria-hidden="true">
+      <div class="project-list">
+        <article *ngFor="let project of projects" class="project-item">
+          <div class="project-visual" [ngClass]="project.theme" aria-hidden="true">
+            <div *ngIf="project.theme === 'pipeline'" class="pipeline-flow">
               <span>intake</span>
               <i></i>
               <span>triage</span>
@@ -138,13 +132,19 @@
               <i></i>
               <span>fix plan</span>
             </div>
-            <img *ngIf="project.theme === 'dalanda'" src="assets/images/projects/purpella_logo.png" alt="Purpella AI logo">
-            <span *ngIf="project.theme === 'assist'">{{ project.title.substring(0, 1) }}</span>
+            <img *ngIf="project.theme === 'dalanda'" src="assets/images/projects/purpella_logo.png" alt="">
+            <span *ngIf="project.theme === 'assist'" class="project-monogram">{{ project.title.substring(0, 1) }}</span>
           </div>
+
           <div class="project-content">
             <div class="project-title-row">
               <h3>{{ project.title }}</h3>
-              <a *ngIf="project.link" [href]="project.link" target="_blank" rel="noopener" aria-label="Open project link">↗</a>
+              <a *ngIf="project.link" [href]="project.link" target="_blank" rel="noopener" aria-label="Open project link">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M5 3h8v8" />
+                  <path d="M13 3 4 12" />
+                </svg>
+              </a>
             </div>
             <p>{{ project.description }}</p>
             <p class="project-impact">{{ project.impact }}</p>
@@ -157,14 +157,12 @@
     </section>
 
     <section id="skills" data-section class="content-section skills-section">
-      <div class="section-heading" data-reveal>
-        <span class="section-index">04</span>
-        <p class="eyebrow">Capability matrix</p>
+      <div class="section-heading">
         <h2>A full-stack toolkit with AI systems at the center.</h2>
       </div>
 
-      <div class="skills-layout">
-        <article *ngFor="let group of skillGroups" class="skill-group" data-reveal>
+      <div class="skills-list">
+        <article *ngFor="let group of skillGroups" class="skill-group">
           <h3>{{ group.title }}</h3>
           <div class="skill-cloud">
             <span *ngFor="let skill of group.skills">{{ skill }}</span>
@@ -173,25 +171,47 @@
       </div>
     </section>
 
+    <section class="content-section education-section" aria-labelledby="education-heading">
+      <div class="section-heading">
+        <h2 id="education-heading">Education.</h2>
+      </div>
+
+      <div class="experience-list education-list">
+        <article class="experience-item education-item">
+          <div class="experience-meta">
+            <div class="education-logo" aria-hidden="true">
+              <img src="assets/images/school_logos/isamm_logo.png" alt="">
+            </div>
+            <strong>2019 — 2022</strong>
+            <span>Manouba, Tunisia</span>
+          </div>
+          <div class="experience-content education-content">
+            <h3>Higher Institute of Multimedia Arts (ISAMM)</h3>
+            <h4>Bachelor’s degree in Computer Science & Multimedia</h4>
+            <p>Graduated with highest honors after a four-month end-of-studies internship as a full-stack web developer.</p>
+            <p class="education-note">Ranked 43rd nationally in the 2018 Tunisian Baccalaureate, Computer Science track.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="beyond" data-section class="content-section beyond-section">
-      <div class="section-heading" data-reveal>
-        <span class="section-index">05</span>
-        <p class="eyebrow">Beyond code</p>
-        <h2>Signal processing, matchday processing.</h2>
+      <div class="section-heading">
+        <h2>Beyond the roadmap.</h2>
+        <p>Outside work, I spend time with music, football, and the kind of problems that do not ship in sprints.</p>
       </div>
 
       <div class="interest-grid">
-        <article class="interest-card guitar-card" data-reveal>
+        <article class="interest-card guitar-card">
           <div class="interest-copy">
-            <p class="interest-kicker">Instrument</p>
             <h3>Guitar</h3>
             <p>
-              Away from architecture diagrams, I like trading strict types for chord shapes.
-              Tap the strings and make the portfolio hum.
+              A practical counterweight to software architecture: six strings, immediate feedback,
+              and no deployment pipeline. Select a string to play a note.
             </p>
           </div>
 
-          <div class="guitar-interactive" aria-label="Interactive guitar strings">
+          <div class="guitar-interactive" role="group" aria-label="Interactive guitar strings">
             <button
               *ngFor="let note of guitarNotes"
               type="button"
@@ -199,29 +219,26 @@
               (click)="playNote(note.file)"
               [attr.aria-label]="'Play guitar note ' + note.label">
               <span>{{ note.label }}</span>
-              <i></i>
+              <i aria-hidden="true"></i>
             </button>
           </div>
         </article>
 
-        <article class="interest-card spurs-card" data-reveal>
+        <article class="interest-card spurs-card">
           <div class="spurs-copy">
-            <p class="interest-kicker">Football club</p>
             <h3>Tottenham Hotspur</h3>
-            <div class="coys" aria-hidden="true">COYS</div>
             <p>
-              A lifelong experiment in belief propagation: navy shirt, high line, injury-time entropy,
-              and unconditional commitment to the next matchday.
+              Long-term commitment to a high line, injury-time entropy, and the belief that the next
+              matchday can still correct the model.
             </p>
           </div>
 
-          <div class="tactics-board" aria-label="Abstract Tottenham tactics board">
-            <div class="pitch-glow"></div>
+          <div class="tactics-board" role="img" aria-label="Tottenham-inspired formation board">
             <div class="halfway-line"></div>
             <div class="center-circle"></div>
             <div class="penalty-box penalty-box-top"></div>
             <div class="penalty-box penalty-box-bottom"></div>
-            <div class="ball"></div>
+            <div class="ball" aria-hidden="true"></div>
             <div
               *ngFor="let player of formation"
               class="player-dot"
@@ -230,35 +247,23 @@
               <span>{{ player.label }}</span>
             </div>
           </div>
-
-          <div class="matchday-console">
-            <span>matchday.exe</span>
-            <code>if (hope &lt;= 0) &#123; hope.reset(); &#125;</code>
-          </div>
         </article>
       </div>
     </section>
 
     <section id="contact" data-section class="content-section contact-section">
-      <div class="education-card" data-reveal>
-        <span class="section-index">06</span>
-        <p class="eyebrow">Education</p>
-        <h2>Higher Institute of Multimedia Arts (ISAMM)</h2>
-        <p>Bachelor’s degree in Computer Science · Manouba, Tunisia · 2019 — 2022</p>
-      </div>
-
-      <div class="contact-panel" data-reveal>
-        <p class="eyebrow">Next move</p>
-        <h2>Have an ambitious AI system to build?</h2>
-        <p>
-          I’m especially interested in agentic products, workflow automation, applied AI platforms,
-          and technically demanding founder-led work.
-        </p>
-
-        <div class="contact-actions">
-          <a class="button button-primary" href="mailto:mohamedbenothman2@gmail.com">mohamedbenothman2@gmail.com</a>
-          <a class="button button-secondary" href="https://www.linkedin.com/in/mohamedbenothman1/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="button button-secondary" href="https://github.com/Med-BO" target="_blank" rel="noopener">GitHub</a>
+      <div class="contact-layout">
+        <div class="contact-copy">
+          <h2>Have an ambitious AI system to build?</h2>
+          <p>
+            I’m especially interested in agentic products, developer infrastructure, workflow automation,
+            applied AI platforms, and technically demanding founder-led work.
+          </p>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:mohamedbenothman2@gmail.com">Email me</a>
+            <a class="button button-secondary" href="https://www.linkedin.com/in/mohamedbenothman1/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="button button-secondary" href="https://github.com/Med-BO" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
       </div>
     </section>
