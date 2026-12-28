@@ -997,11 +997,6 @@ h1 {
   font-size: 0.7rem;
   font-weight: 700;
   transform: translate(-50%, -50%);
-  animation: playerPulse 3.6s ease-in-out infinite;
-}
-
-.player-dot:nth-of-type(odd) {
-  animation-delay: -1.8s;
 }
 
 .ball {
@@ -1015,17 +1010,6 @@ h1 {
   background: var(--palette-spurs-white);
   transform: translate(-50%, -50%);
   animation: ballMove 9s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-}
-
-@keyframes playerPulse {
-  0%,
-  100% {
-    box-shadow: 0 8px 20px color-mix(in oklch, var(--palette-spurs-navy) 48%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 0 7px color-mix(in oklch, var(--palette-spurs-white) 10%, transparent),
-      0 8px 20px color-mix(in oklch, var(--palette-spurs-navy) 48%, transparent);
-  }
 }
 
 @keyframes ballMove {
@@ -1158,7 +1142,7 @@ h1 {
     order: 3;
     width: 100%;
     margin-left: 0;
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .nav-links a {
@@ -1174,11 +1158,23 @@ h1 {
 
   .hero-section {
     padding-top: 58px;
+    text-align: center;
+  }
+
+  .hero-role,
+  .hero-actions,
+  .contact-actions {
+    justify-content: center;
   }
 
   h1 {
     max-width: 12ch;
+    margin-inline: auto;
     font-size: clamp(2.8rem, 12vw, 3.5rem);
+  }
+
+  .hero-lede {
+    margin-inline: auto;
   }
 
   .hero-facts {
@@ -1188,11 +1184,61 @@ h1 {
 
   .hero-portrait {
     grid-template-columns: 1fr;
+    justify-self: center;
   }
 
   .hero-portrait figure {
     width: min(100%, 280px);
-    justify-self: start;
+    justify-self: center;
+  }
+
+  .section-heading {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .principle-item,
+  .skill-group,
+  .interest-card,
+  .contact-copy {
+    text-align: center;
+  }
+
+  .experience-meta {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .experience-content h3,
+  .experience-content h4,
+  .job-summary {
+    text-align: center;
+  }
+
+  .job-summary,
+  .education-content p,
+  .interest-copy p,
+  .spurs-copy p,
+  .contact-copy p {
+    margin-inline: auto;
+  }
+
+  .education-content p {
+    text-align: center;
+  }
+
+  .project-title-row,
+  .tag-row,
+  .skill-cloud {
+    justify-content: center;
+  }
+
+  .project-content {
+    text-align: center;
+  }
+
+  .project-content > p {
+    margin-inline: auto;
   }
 
   .principle-item,
@@ -1212,7 +1258,7 @@ h1 {
   }
 
   .site-footer {
-    align-items: flex-start;
+    align-items: center;
     flex-direction: column;
   }
 }

@@ -85,7 +85,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       company: 'Arisaka',
       role: 'Founder / AI Systems Engineer',
-      logo: 'assets/images/companies-logo/arisaka.png',
+      logo: 'assets/images/companies-logo/arisaka.webp',
       location: 'Sousse, Tunisia',
       period: 'Apr 2025 — Present',
       summary: 'Founded a software company focused on AI-powered business operations and autonomous agents.',
@@ -98,7 +98,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       company: 'VaraiLabs (formerly AZcare)',
       role: 'Software Developer',
-      logo: 'assets/images/companies-logo/azcare.png',
+      logo: 'assets/images/companies-logo/azcare.webp',
       location: 'Remote, US',
       period: 'May 2025 — Dec 2026',
       summary: 'Built the intelligence and telephony backbone for autonomous calling agents.',
@@ -126,7 +126,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       company: 'Tsunami IT',
       role: 'Full Stack Developer',
-      logo: 'assets/images/companies-logo/tsunamiit.png',
+      logo: 'assets/images/companies-logo/tsunamiit.webp',
       location: 'Remote, Canada',
       period: 'Feb 2022 — Oct 2023',
       summary: 'Delivered an Agritech ERP and companion mobile app for cattle operations after joining as a full-stack web developer.',
