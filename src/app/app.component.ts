@@ -10,9 +10,11 @@ interface ExperienceItem {
   logo?: string;
 }
 
+type ProjectTheme = 'pipeline' | 'dalanda' | 'assist';
+
 interface ProjectItem {
   title: string;
-  theme: string;
+  theme: ProjectTheme;
   description: string;
   impact: string;
   technologies: string[];
@@ -46,11 +48,9 @@ const THEME_COLORS: Record<ThemeMode, string> = {
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  templateUrl: './app.component.html'
 })
 export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
-  title = 'Mohamed Ben Othman — AI Agent Systems Engineer';
   activeSection = 'home';
 
   readonly navItems = [
@@ -60,12 +60,6 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     { id: 'skills', label: 'Skills' },
     { id: 'beyond', label: 'Beyond Code' },
     { id: 'contact', label: 'Contact' }
-  ];
-
-  readonly stats = [
-    { value: '4+', label: 'years shipping software' },
-    { value: '3', label: 'AI products architected' },
-    { value: '1', label: 'startup founded' }
   ];
 
   readonly principles = [
@@ -91,6 +85,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       company: 'Arisaka',
       role: 'Founder / AI Systems Engineer',
+      logo: 'assets/images/companies-logo/arisaka.png',
       location: 'Sousse, Tunisia',
       period: 'Apr 2025 — Present',
       summary: 'Founded a software company focused on AI-powered business operations and autonomous agents.',

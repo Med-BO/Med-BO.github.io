@@ -224,23 +224,23 @@ ul {
   height: auto;
 }
 
-.brand-logo-dark {
+.theme-logo-dark {
   display: none;
 }
 
-:root[data-theme='dark'] .brand-logo-light {
+:root[data-theme='dark'] .theme-logo-light {
   display: none;
 }
 
-:root[data-theme='dark'] .brand-logo-dark {
+:root[data-theme='dark'] .theme-logo-dark {
   display: block;
 }
 
-:root[data-theme='light'] .brand-logo-light {
+:root[data-theme='light'] .theme-logo-light {
   display: block;
 }
 
-:root[data-theme='light'] .brand-logo-dark {
+:root[data-theme='light'] .theme-logo-dark {
   display: none;
 }
 
@@ -997,18 +997,63 @@ h1 {
   font-size: 0.7rem;
   font-weight: 700;
   transform: translate(-50%, -50%);
+  animation: playerPulse 3.6s ease-in-out infinite;
+}
+
+.player-dot:nth-of-type(odd) {
+  animation-delay: -1.8s;
 }
 
 .ball {
   position: absolute;
-  z-index: 1;
-  top: 47%;
-  left: 57%;
+  z-index: 3;
+  top: 87%;
+  left: 50%;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--palette-spurs-white);
   transform: translate(-50%, -50%);
+  animation: ballMove 9s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+@keyframes playerPulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 20px color-mix(in oklch, var(--palette-spurs-navy) 48%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in oklch, var(--palette-spurs-white) 10%, transparent),
+      0 8px 20px color-mix(in oklch, var(--palette-spurs-navy) 48%, transparent);
+  }
+}
+
+@keyframes ballMove {
+  0%,
+  100% {
+    top: 87%;
+    left: 50%;
+  }
+  16% {
+    top: 73%;
+    left: 61%;
+  }
+  32% {
+    top: 55%;
+    left: 36%;
+  }
+  48% {
+    top: 38%;
+    left: 50%;
+  }
+  64% {
+    top: 31%;
+    left: 82%;
+  }
+  82% {
+    top: 15%;
+    left: 50%;
+  }
 }
 
 .contact-section {
@@ -1036,7 +1081,7 @@ h1 {
   padding: 26px 0 34px;
   border-top: 1px solid var(--color-border);
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 18px;
   color: var(--color-text-muted);
   font-size: 0.9rem;

@@ -4,8 +4,8 @@
   <header class="site-nav">
     <div class="nav-inner">
       <a class="brand" href="#home" aria-label="Go to home">
-        <img class="brand-logo brand-logo-light" src="assets/images/logo/Logo_black.png" alt="" aria-hidden="true">
-        <img class="brand-logo brand-logo-dark" src="assets/images/logo/Logo_white.png" alt="" aria-hidden="true">
+        <img class="brand-logo theme-logo-light" src="assets/images/logo/Logo_black.png" alt="" aria-hidden="true">
+        <img class="brand-logo theme-logo-dark" src="assets/images/logo/Logo_white.png" alt="" aria-hidden="true">
         <span class="brand-text">Mohamed Ben Othman</span>
       </a>
 
@@ -132,7 +132,10 @@
               <i></i>
               <span>fix plan</span>
             </div>
-            <img *ngIf="project.theme === 'dalanda'" src="assets/images/projects/purpella_logo.png" alt="">
+            <ng-container *ngIf="project.theme === 'dalanda'">
+              <img class="theme-logo-light" src="assets/images/dalanda_logo_no_bg.png" alt="">
+              <img class="theme-logo-dark" src="assets/images/dalanda_logo_white_no_bg.png" alt="">
+            </ng-container>
             <span *ngIf="project.theme === 'assist'" class="project-monogram">{{ project.title.substring(0, 1) }}</span>
           </div>
 
@@ -270,7 +273,6 @@
   </main>
 
   <footer class="site-footer">
-    <span>Designed and engineered by Mohamed Ben Othman</span>
     <a href="#home">Back to top</a>
   </footer>
 </div>
