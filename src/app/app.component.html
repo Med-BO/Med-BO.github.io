@@ -70,6 +70,7 @@
         <figure>
           <img src="assets/images/portrait.webp" alt="Portrait of Mohamed Ben Othman">
         </figure>
+        <span class="stamp stamp-rust portrait-stamp">Built in Tunisia</span>
       </div>
     </section>
 
@@ -105,42 +106,28 @@
         <h2>Systems designed to investigate, decide, and execute.</h2>
       </div>
 
-      <div class="project-list">
-        <article *ngFor="let project of projects" class="project-item">
-          <div class="project-visual" [ngClass]="project.theme" aria-hidden="true">
-            <div *ngIf="project.theme === 'pipeline'" class="pipeline-flow">
-              <span>intake</span>
-              <i></i>
-              <span>triage</span>
-              <i></i>
-              <span>root cause</span>
-              <i></i>
-              <span>fix plan</span>
-            </div>
-            <ng-container *ngIf="project.theme === 'dalanda'">
-              <img class="theme-logo-light" src="assets/images/dalanda_logo_no_bg.webp" alt="">
-              <img class="theme-logo-dark" src="assets/images/dalanda_logo_white_no_bg.webp" alt="">
-            </ng-container>
-            <span *ngIf="project.theme === 'assist'" class="project-monogram">{{ project.title.substring(0, 1) }}</span>
-          </div>
-
-          <div class="project-content">
-            <div class="project-title-row">
-              <h3>{{ project.title }}</h3>
-              <a *ngIf="project.link" [href]="project.link" target="_blank" rel="noopener" aria-label="Open project link">
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M5 3h8v8" />
-                  <path d="M13 3 4 12" />
-                </svg>
-              </a>
-            </div>
-            <p>{{ project.description }}</p>
-            <p class="project-impact">{{ project.impact }}</p>
-            <div class="tag-row">
-              <span *ngFor="let technology of project.technologies">{{ technology }}</span>
-            </div>
-          </div>
-        </article>
+      <div class="floppy-grid">
+        <button
+          *ngFor="let project of projects; let i = index"
+          type="button"
+          class="floppy-card"
+          [ngClass]="project.theme"
+          (click)="openProject(project)"
+          [attr.aria-label]="'Open details for ' + project.title"
+          aria-haspopup="dialog">
+          <span class="floppy-body">
+            <span class="floppy-shutter" aria-hidden="true"></span>
+            <span class="floppy-label">
+              <span class="floppy-label-title">{{ project.title }}</span>
+              <span *ngIf="project.theme === 'dalanda'" class="floppy-stamp" aria-hidden="true">Est. 2025</span>
+              <span class="floppy-label-meta">
+                <span class="floppy-label-disk">Disk 0{{ i + 1 }}</span>
+                <span class="floppy-capacity">{{ project.capacity }}</span>
+              </span>
+            </span>
+            <span class="floppy-notch" aria-hidden="true"></span>
+          </span>
+        </button>
       </div>
     </section>
 
@@ -239,6 +226,27 @@
       </div>
     </section>
 
+    <section id="notebook" data-section class="content-section notebook-section">
+      <div class="section-heading">
+        <h2>The engineering notebook.</h2>
+        <p>Short entries from the workbench: what I’m testing, what broke, and what I’m building next.</p>
+      </div>
+
+      <div class="notebook-sheet">
+        <div class="notebook-entries">
+          <article *ngFor="let entry of notebookEntries" class="notebook-entry">
+            <header class="notebook-entry-meta">
+              <span class="notebook-entry-kind">{{ entry.kind }}</span>
+              <span class="notebook-entry-date">{{ entry.date }}</span>
+            </header>
+            <h3>{{ entry.title }}</h3>
+            <p>{{ entry.note }}</p>
+          </article>
+        </div>
+        <span class="stamp stamp-gold notebook-stamp">Handcrafted software</span>
+      </div>
+    </section>
+
     <section id="contact" data-section class="content-section contact-section">
       <div class="contact-layout">
         <div class="contact-copy">
@@ -258,6 +266,62 @@
   </main>
 
   <footer class="site-footer">
+    <div class="visitor-counter" role="img" aria-label="Visitor count 001482">
+      <span class="visitor-counter-label" aria-hidden="true">Visitors:</span>
+      <span class="visitor-counter-digits" aria-hidden="true">
+        <span>0</span><span>0</span><span>1</span><span>4</span><span>8</span><span>2</span>
+      </span>
+    </div>
     <a href="#home">Back to top</a>
   </footer>
+
+  <div *ngIf="selectedProject as project" class="project-modal" (click)="closeProject()">
+    <div
+      class="project-modal-window"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="project.title + ' details'"
+      (click)="$event.stopPropagation()">
+      <div class="project-modal-bar">
+        <span class="project-modal-title">{{ project.title }}</span>
+        <button type="button" class="project-modal-close" (click)="closeProject()" aria-label="Close project details">×</button>
+      </div>
+
+      <div class="project-modal-body">
+        <div class="project-visual" [ngClass]="project.theme" aria-hidden="true">
+          <div *ngIf="project.theme === 'pipeline'" class="pipeline-flow">
+            <span>intake</span>
+            <i></i>
+            <span>triage</span>
+            <i></i>
+            <span>root cause</span>
+            <i></i>
+            <span>fix plan</span>
+          </div>
+          <ng-container *ngIf="project.theme === 'dalanda'">
+            <img class="theme-logo-light" src="assets/images/dalanda_logo_no_bg.webp" alt="">
+            <img class="theme-logo-dark" src="assets/images/dalanda_logo_white_no_bg.webp" alt="">
+          </ng-container>
+          <span *ngIf="project.theme === 'assist'" class="project-monogram">{{ project.title.substring(0, 1) }}</span>
+        </div>
+
+        <div class="project-content">
+          <div class="project-title-row">
+            <h3>{{ project.title }}</h3>
+            <a *ngIf="project.link" [href]="project.link" target="_blank" rel="noopener" aria-label="Open project link">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5 3h8v8" />
+                <path d="M13 3 4 12" />
+              </svg>
+            </a>
+          </div>
+          <p>{{ project.description }}</p>
+          <p class="project-impact">{{ project.impact }}</p>
+          <div class="tag-row">
+            <span *ngFor="let technology of project.technologies">{{ technology }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

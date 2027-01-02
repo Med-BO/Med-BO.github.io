@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, OnInit } from '@angular/core';
 
 interface ExperienceItem {
   company: string;
@@ -15,10 +15,18 @@ type ProjectTheme = 'pipeline' | 'dalanda' | 'assist';
 interface ProjectItem {
   title: string;
   theme: ProjectTheme;
+  capacity: string;
   description: string;
   impact: string;
   technologies: string[];
   link?: string;
+}
+
+interface NotebookEntry {
+  kind: string;
+  date: string;
+  title: string;
+  note: string;
 }
 
 interface SkillGroup {
@@ -52,6 +60,7 @@ const THEME_COLORS: Record<ThemeMode, string> = {
 })
 export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   activeSection = 'home';
+  selectedProject: ProjectItem | null = null;
 
   readonly navItems = [
     { id: 'home', label: 'Home' },
@@ -59,6 +68,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
     { id: 'beyond', label: 'Beyond Code' },
+    { id: 'notebook', label: 'Notebook' },
     { id: 'contact', label: 'Contact' }
   ];
 
@@ -124,6 +134,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       title: 'AI Bug Triage & Resolution Pipeline',
       theme: 'pipeline',
+      capacity: '1.44 MB',
       description: 'A multi-agent pipeline that triages bug reports and feature requests into ClickUp with AI-classified severity, type, and component tagging.',
       impact: 'A second autonomous agent analyzes codebases semantically, identifies likely root-cause files, creates branches, commits fix plans, and notifies leads through ClickUp and Slack.',
       technologies: ['Multi-agent orchestration', 'Celery', 'OpenRouter', 'GitHub API', 'Slack']
@@ -131,6 +142,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       title: 'Dalanda',
       theme: 'dalanda',
+      capacity: '2.88 MB',
       description: 'An AI-powered, agent-driven HR platform where an intelligent assistant analyzes structured data and documents to execute real-time HRMS operations.',
       impact: 'Designed as an operational assistant rather than a passive chatbot, connecting retrieval, action execution, and HR workflows in one product.',
       technologies: ['RAG', 'EAS pattern', 'Next.js', 'Django', 'FastAPI', 'Tailwind'],
@@ -139,6 +151,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       title: 'Assist IT',
       theme: 'assist',
+      capacity: '720 KB',
       description: 'A web application matching assistance requesters with IT consultants, built from scratch over three months using a test-driven development approach.',
       impact: 'Included complete UI mockups, AWS-hosted infrastructure, and automated testing pipelines.',
       technologies: ['Angular', 'Laravel', 'PostgreSQL', 'AWS', 'TDD']
@@ -168,6 +181,33 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   ];
 
+  readonly notebookEntries: NotebookEntry[] = [
+    {
+      kind: 'Building',
+      date: 'Dec 2026',
+      title: 'Agents that close the loop',
+      note: 'An agent is not done when it answers. It is done when it checks its own work, ships the change, and tells the right person what moved.'
+    },
+    {
+      kind: 'Lesson',
+      date: 'Oct 2026',
+      title: 'Evaluations before eloquence',
+      note: 'A demo can make a RAG pipeline look clever. A small, stubborn eval set is what tells you it still works on a dull Tuesday.'
+    },
+    {
+      kind: 'Experiment',
+      date: 'Aug 2026',
+      title: 'Small models, narrow jobs',
+      note: 'A fine-tuned 7B model that does one document workflow well beats a giant prompt stuffed with everything. Less context, fewer surprises.'
+    },
+    {
+      kind: 'Thought',
+      date: 'Jun 2026',
+      title: 'Tools should feel like a workshop',
+      note: 'Good internal software is like a well-kept workbench: every tool where you left it, nothing extra, and the light falls on the task.'
+    }
+  ];
+
   readonly guitarNotes: GuitarNote[] = [
     { label: 'E', file: 'ee_note.mp3' },
     { label: 'B', file: 'B_note.mp3' },
@@ -194,6 +234,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   theme: ThemeMode = 'light';
 
   private sectionObserver?: IntersectionObserver;
+  private lastFocusedElement: HTMLElement | null = null;
 
   constructor(private readonly host: ElementRef<HTMLElement>) { }
 
@@ -212,6 +253,32 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.sectionObserver?.disconnect();
+    document.body.style.overflow = '';
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeProject();
+  }
+
+  openProject(project: ProjectItem): void {
+    this.lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    this.selectedProject = project;
+    document.body.style.overflow = 'hidden';
+    window.setTimeout(() => {
+      this.host.nativeElement.querySelector<HTMLElement>('.project-modal-close')?.focus();
+    });
+  }
+
+  closeProject(): void {
+    if (!this.selectedProject) {
+      return;
+    }
+
+    this.selectedProject = null;
+    document.body.style.overflow = '';
+    this.lastFocusedElement?.focus();
+    this.lastFocusedElement = null;
   }
 
   toggleTheme(): void {
