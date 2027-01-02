@@ -939,6 +939,9 @@ h1 {
 }
 
 .floppy-card {
+  --floppy-rotate: 0deg;
+  --floppy-x: 0px;
+  --floppy-y: 0px;
   display: block;
   width: 100%;
   border: 0;
@@ -947,7 +950,26 @@ h1 {
   color: var(--color-text);
   text-align: left;
   filter: drop-shadow(5px 5px 0 var(--color-text));
+  transform: translate(var(--floppy-x), var(--floppy-y)) rotate(var(--floppy-rotate));
   transition: filter 160ms ease;
+}
+
+.floppy-card:nth-child(3n + 1) {
+  --floppy-rotate: -2.4deg;
+  --floppy-x: 6px;
+  --floppy-y: 14px;
+}
+
+.floppy-card:nth-child(3n + 2) {
+  --floppy-rotate: 1.8deg;
+  --floppy-x: -5px;
+  --floppy-y: -8px;
+}
+
+.floppy-card:nth-child(3n + 3) {
+  --floppy-rotate: -1.3deg;
+  --floppy-x: 8px;
+  --floppy-y: 20px;
 }
 
 .floppy-card:hover,
@@ -1808,6 +1830,24 @@ h1 {
   .floppy-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .floppy-card:nth-child(3n + 1) {
+    --floppy-rotate: -1.9deg;
+    --floppy-x: 4px;
+    --floppy-y: 8px;
+  }
+
+  .floppy-card:nth-child(3n + 2) {
+    --floppy-rotate: 1.5deg;
+    --floppy-x: -3px;
+    --floppy-y: -6px;
+  }
+
+  .floppy-card:nth-child(3n + 3) {
+    --floppy-rotate: -1.1deg;
+    --floppy-x: 5px;
+    --floppy-y: 10px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -2077,8 +2117,28 @@ h1 {
   }
 
   .floppy-grid {
+    padding: 6px 14px 12px;
     grid-template-columns: minmax(0, 320px);
     justify-content: center;
+    gap: 22px;
+  }
+
+  .floppy-card:nth-child(3n + 1) {
+    --floppy-rotate: -1.8deg;
+    --floppy-x: -4px;
+    --floppy-y: 0px;
+  }
+
+  .floppy-card:nth-child(3n + 2) {
+    --floppy-rotate: 1.6deg;
+    --floppy-x: 4px;
+    --floppy-y: 0px;
+  }
+
+  .floppy-card:nth-child(3n + 3) {
+    --floppy-rotate: -1.2deg;
+    --floppy-x: -3px;
+    --floppy-y: 0px;
   }
 
   .experience-logo,

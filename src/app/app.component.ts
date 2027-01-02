@@ -132,14 +132,6 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   readonly projects: ProjectItem[] = [
     {
-      title: 'AI Bug Triage & Resolution Pipeline',
-      theme: 'pipeline',
-      capacity: '1.44 MB',
-      description: 'A multi-agent pipeline that triages bug reports and feature requests into ClickUp with AI-classified severity, type, and component tagging.',
-      impact: 'A second autonomous agent analyzes codebases semantically, identifies likely root-cause files, creates branches, commits fix plans, and notifies leads through ClickUp and Slack.',
-      technologies: ['Multi-agent orchestration', 'Celery', 'OpenRouter', 'GitHub API', 'Slack']
-    },
-    {
       title: 'Dalanda',
       theme: 'dalanda',
       capacity: '2.88 MB',
@@ -147,6 +139,14 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       impact: 'Designed as an operational assistant rather than a passive chatbot, connecting retrieval, action execution, and HR workflows in one product.',
       technologies: ['RAG', 'EAS pattern', 'Next.js', 'Django', 'FastAPI', 'Tailwind'],
       link: 'https://purpella.arisaka.tn'
+    },
+    {
+      title: 'AI Bug Triage & Resolution Pipeline',
+      theme: 'pipeline',
+      capacity: '1.44 MB',
+      description: 'A multi-agent pipeline that triages bug reports and feature requests into ClickUp with AI-classified severity, type, and component tagging.',
+      impact: 'A second autonomous agent analyzes codebases semantically, identifies likely root-cause files, creates branches, commits fix plans, and notifies leads through ClickUp and Slack.',
+      technologies: ['Multi-agent orchestration', 'Celery', 'OpenRouter', 'GitHub API', 'Slack']
     },
     {
       title: 'Assist IT',
