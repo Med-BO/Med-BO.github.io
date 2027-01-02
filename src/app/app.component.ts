@@ -42,8 +42,8 @@ type ThemeMode = 'light' | 'dark';
 const THEME_STORAGE_KEY = 'portfolio-theme';
 
 const THEME_COLORS: Record<ThemeMode, string> = {
-  light: '#f2f6f5',
-  dark: '#10191e'
+  light: '#f2e7d0',
+  dark: '#171310'
 };
 
 @Component({
@@ -60,25 +60,6 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     { id: 'skills', label: 'Skills' },
     { id: 'beyond', label: 'Beyond Code' },
     { id: 'contact', label: 'Contact' }
-  ];
-
-  readonly principles = [
-    {
-      title: 'Agentic by design',
-      text: 'I build systems that reason over context, choose actions, and close operational loops instead of stopping at chat responses.'
-    },
-    {
-      title: 'Full-stack ownership',
-      text: 'From product strategy and interfaces to backend architecture, integrations, infrastructure, and deployment pipelines.'
-    },
-    {
-      title: 'Production-minded AI',
-      text: 'RAG, orchestration, evaluation, automation, developer infrastructure, and resilient software engineering treated as one coherent discipline.'
-    },
-    {
-      title: 'Clear collaboration',
-      text: 'Kindness and clear communication are part of the engineering process, not an afterthought.'
-    }
   ];
 
   readonly experience: ExperienceItem[] = [

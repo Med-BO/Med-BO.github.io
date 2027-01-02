@@ -54,7 +54,7 @@ describe('AppComponent', () => {
 
     expect(fixture.componentInstance.theme).toBe('dark');
     expect(document.documentElement.dataset['theme']).toBe('dark');
-    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#10191e');
+    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#171310');
     expect(window.localStorage.getItem('portfolio-theme')).toBe('dark');
   });
 });
