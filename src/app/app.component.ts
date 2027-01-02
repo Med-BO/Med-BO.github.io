@@ -138,7 +138,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       description: 'An AI-powered, agent-driven HR platform where an intelligent assistant analyzes structured data and documents to execute real-time HRMS operations.',
       impact: 'Designed as an operational assistant rather than a passive chatbot, connecting retrieval, action execution, and HR workflows in one product.',
       technologies: ['RAG', 'EAS pattern', 'Next.js', 'Django', 'FastAPI', 'Tailwind'],
-      link: 'https://purpella.arisaka.tn'
+      link: 'https://dalanda.arisaka.tn'
     },
     {
       title: 'AI Bug Triage & Resolution Pipeline',
